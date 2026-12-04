@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes seasonal-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(14px, 50vh, 0) rotate(12deg);
+  }
+  100% {
+    transform: translate3d(-10px, 112vh, 0) rotate(-8deg);
+  }
+}
+
+@keyframes seasonal-snow-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(18px, 32vh, 0) rotate(60deg);
+  }
+  66% {
+    transform: translate3d(-14px, 72vh, 0) rotate(120deg);
+  }
+  100% {
+    transform: translate3d(10px, 112vh, 0) rotate(180deg);
+  }
+}
+
+.seasonal-drop-snow {
+  position: absolute;
+  top: -8vh;
+  animation-name: seasonal-snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.seasonal-drop-discount {
+  position: absolute;
+  top: -10vh;
+  animation-name: seasonal-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.lane-0  { left: 3%;  animation-duration: 11s; animation-delay: -2s; }
+.lane-1  { left: 8%;  animation-duration: 14s; animation-delay: -9s; }
+.lane-2  { left: 13%; animation-duration: 9.5s; animation-delay: -4s; }
+.lane-3  { left: 18%; animation-duration: 13s; animation-delay: -11s; }
+.lane-4  { left: 23%; animation-duration: 10.5s; animation-delay: -1s; }
+.lane-5  { left: 28%; animation-duration: 15s; animation-delay: -7s; }
+.lane-6  { left: 33%; animation-duration: 11.5s; animation-delay: -5s; }
+.lane-7  { left: 38%; animation-duration: 12.5s; animation-delay: -10s; }
+.lane-8  { left: 43%; animation-duration: 9s; animation-delay: -3s; }
+.lane-9  { left: 48%; animation-duration: 14.5s; animation-delay: -8s; }
+.lane-10 { left: 53%; animation-duration: 10s; animation-delay: -6s; }
+.lane-11 { left: 58%; animation-duration: 13.5s; animation-delay: -12s; }
+.lane-12 { left: 63%; animation-duration: 11s; animation-delay: -1.5s; }
+.lane-13 { left: 68%; animation-duration: 12s; animation-delay: -7.5s; }
+.lane-14 { left: 73%; animation-duration: 9.8s; animation-delay: -4.5s; }
+.lane-15 { left: 78%; animation-duration: 14s; animation-delay: -10.5s; }
+.lane-16 { left: 83%; animation-duration: 10.8s; animation-delay: -2.8s; }
+.lane-17 { left: 88%; animation-duration: 13.2s; animation-delay: -6.2s; }
+.lane-18 { left: 93%; animation-duration: 11.8s; animation-delay: -9.2s; }
+.lane-19 { left: 97%; animation-duration: 12.8s; animation-delay: -3.6s; }
+
+@keyframes brands-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-33.333333%, 0, 0);
+  }
+}
+
+.brands-carousel-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+.brands-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: brands-marquee 32s linear infinite;
+  will-change: transform;
+}
+
+.brands-carousel-mask:hover .brands-marquee-track,
+.brands-carousel-mask:focus-within .brands-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes wheel-clapper-tick {
+  0%, 100% { transform: translateX(-50%) rotate(0deg); }
+  25% { transform: translateX(-50%) rotate(-10deg); }
+  65% { transform: translateX(-50%) rotate(3deg); }
+}
+
+.wheel-clapper-active {
+  transform-origin: 50% 6px;
+  animation: wheel-clapper-tick 160ms ease-in-out infinite;
+}
+
+@keyframes wheel-rays-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.wheel-rays-spin {
+  animation: wheel-rays-rotate 26s linear infinite;
+  will-change: transform;
+}
+
+@keyframes wheel-bulb-pulse {
+  0%, 100% {
+    opacity: 0.38;
+    transform: scale(0.86);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+.wheel-bulb-even {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wheel-bulb-pulse 0.9s ease-in-out infinite;
+}
+
+.wheel-bulb-odd {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wheel-bulb-pulse 0.9s ease-in-out 0.45s infinite;
+}
+
+.wheel-bulb-fast-even {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wheel-bulb-pulse 0.24s ease-in-out infinite;
+}
+
+.wheel-bulb-fast-odd {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wheel-bulb-pulse 0.24s ease-in-out 0.12s infinite;
+}
+
+@keyframes wheel-shimmer-slide {
+  0% { transform: translateX(-130%) skewX(-18deg); }
+  55%, 100% { transform: translateX(240%) skewX(-18deg); }
+}
+
+.wheel-cta-shimmer {
+  animation: wheel-shimmer-slide 2.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes wheel-win-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translateY(8px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.03) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.wheel-win-pop {
+  animation: wheel-win-pop 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

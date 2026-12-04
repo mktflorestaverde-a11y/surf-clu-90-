@@ -1,0 +1,329 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Catálogo oficial de produtos esportivos SURF CLUB",
+      "type": "object",
+      "properties": {
+        "sku": { "type": "string", "maxLength": 40 },
+        "name": { "type": "string", "maxLength": 140 },
+        "brand": { "type": "string", "maxLength": 60 },
+        "category": {
+          "type": "string",
+          "enum": ["tenis", "chinelos", "camisetas", "bermudas", "acessorios"]
+        },
+        "price": { "type": "number" },
+        "originalPrice": { "type": "number" },
+        "image": { "type": "string", "maxLength": 300 },
+        "imageCropClass": { "type": "string", "maxLength": 80 },
+        "colorName": { "type": "string", "maxLength": 60 },
+        "colorHex": { "type": "string", "maxLength": 20 },
+        "material": { "type": "string", "maxLength": 200 },
+        "fit": { "type": "string", "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "details": { "type": "array" },
+        "sizes": { "type": "object" },
+        "featured": { "type": "boolean" },
+        "isOutlet": { "type": "boolean" },
+        "soldCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "sku",
+        "name",
+        "brand",
+        "category",
+        "price",
+        "image",
+        "colorName",
+        "colorHex",
+        "material",
+        "fit",
+        "description",
+        "details",
+        "sizes",
+        "soldCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Cadastro privado do cliente com dados pessoais e endereço de entrega",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 140 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "cpf": { "type": "string", "maxLength": 20 },
+        "cep": { "type": "string", "maxLength": 12 },
+        "street": { "type": "string", "maxLength": 160 },
+        "number": { "type": "string", "maxLength": 20 },
+        "complement": { "type": "string", "maxLength": 80 },
+        "neighborhood": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 80 },
+        "state": { "type": "string", "maxLength": 2 },
+        "ordersCount": { "type": "number" },
+        "totalSpent": { "type": "number" },
+        "lastOrderDate": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "fullName",
+        "email",
+        "phone",
+        "cpf",
+        "cep",
+        "street",
+        "number",
+        "city",
+        "state",
+        "ordersCount",
+        "totalSpent",
+        "lastOrderDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Pedido de compra com endereço, frete Melhor Envio e referência fiscal",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerEmail": { "type": "string", "maxLength": 140 },
+        "customerPhone": { "type": "string", "maxLength": 30 },
+        "customerCpf": { "type": "string", "maxLength": 20 },
+        "cep": { "type": "string", "maxLength": 12 },
+        "street": { "type": "string", "maxLength": 160 },
+        "number": { "type": "string", "maxLength": 20 },
+        "complement": { "type": "string", "maxLength": 80 },
+        "neighborhood": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 80 },
+        "state": { "type": "string", "maxLength": 2 },
+        "status": {
+          "type": "string",
+          "enum": ["Pendente", "Em Envio", "Entregue", "Cancelado"]
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["pix", "credit_card", "boleto"]
+        },
+        "installments": { "type": "number" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "shippingCost": { "type": "number" },
+        "shippingCarrier": { "type": "string", "maxLength": 80 },
+        "shippingService": { "type": "string", "maxLength": 80 },
+        "melhorEnvioOrderId": { "type": "string", "maxLength": 120 },
+        "trackingCode": { "type": "string", "maxLength": 60 },
+        "invoiceId": { "type": "string", "maxLength": 120 },
+        "invoiceNumber": { "type": "string", "maxLength": 30 },
+        "invoiceStatus": { "type": "string", "maxLength": 30 },
+        "total": { "type": "number" },
+        "couponCode": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "customerName",
+        "customerEmail",
+        "customerPhone",
+        "customerCpf",
+        "cep",
+        "street",
+        "number",
+        "city",
+        "state",
+        "status",
+        "paymentMethod",
+        "installments",
+        "items",
+        "subtotal",
+        "discount",
+        "shippingCost",
+        "total",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Cupons promocionais ativos na loja",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "maxLength": 30 },
+        "type": { "type": "string", "enum": ["percent", "fixed"] },
+        "value": { "type": "number" },
+        "minOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "uses": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "type", "value", "minOrder", "active", "uses", "createdAt", "updatedAt"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Nota Fiscal Eletrônica (NF-e 4.00) emitida para pedido da loja",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "number": { "type": "string", "maxLength": 20 },
+        "series": { "type": "string", "maxLength": 10 },
+        "accessKey": { "type": "string", "maxLength": 50 },
+        "protocol": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["Autorizada", "Cancelada"] },
+        "environment": { "type": "string", "enum": ["homologacao", "producao"] },
+        "emitterCnpj": { "type": "string", "maxLength": 20 },
+        "emitterName": { "type": "string", "maxLength": 140 },
+        "recipientName": { "type": "string", "maxLength": 120 },
+        "recipientCpf": { "type": "string", "maxLength": 20 },
+        "recipientCity": { "type": "string", "maxLength": 80 },
+        "recipientState": { "type": "string", "maxLength": 2 },
+        "totalValue": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "cancelJustification": { "type": "string", "maxLength": 300 },
+        "issuedAt": { "type": "string", "maxLength": 40 },
+        "cancelledAt": { "type": "string", "maxLength": 40 },
+        "xmlContent": { "type": "string", "maxLength": 50000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderId",
+        "userId",
+        "number",
+        "series",
+        "accessKey",
+        "protocol",
+        "status",
+        "environment",
+        "emitterCnpj",
+        "emitterName",
+        "recipientName",
+        "recipientCpf",
+        "recipientCity",
+        "recipientState",
+        "totalValue",
+        "taxAmount",
+        "issuedAt",
+        "xmlContent",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublicSettings": {
+      "title": "PublicSettings",
+      "description": "Configurações públicas da vitrine (estética ativa e CEP de origem)",
+      "type": "object",
+      "properties": {
+        "activeTheme": { "type": "string", "enum": ["default", "black_friday", "christmas"] },
+        "originCep": { "type": "string", "maxLength": 12 },
+        "freeShippingThreshold": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["activeTheme", "originCep", "freeShippingThreshold", "updatedAt"]
+    },
+    "IntegrationConfig": {
+      "title": "IntegrationConfig",
+      "description": "Metadados administrativos de integração Melhor Envio e Emissão Fiscal NF-e (sem chaves brutas)",
+      "type": "object",
+      "properties": {
+        "melhorEnvioEnvironment": { "type": "string", "enum": ["sandbox", "production"] },
+        "melhorEnvioOriginCep": { "type": "string", "maxLength": 12 },
+        "melhorEnvioHasToken": { "type": "boolean" },
+        "fiscalCnpj": { "type": "string", "maxLength": 20 },
+        "fiscalIe": { "type": "string", "maxLength": 30 },
+        "fiscalRazaoSocial": { "type": "string", "maxLength": 140 },
+        "fiscalNomeFantasia": { "type": "string", "maxLength": 120 },
+        "fiscalRegime": { "type": "string", "maxLength": 40 },
+        "fiscalSeries": { "type": "string", "maxLength": 10 },
+        "fiscalNextNumber": { "type": "number" },
+        "fiscalEnvironment": { "type": "string", "enum": ["homologacao", "producao"] },
+        "fiscalProvider": { "type": "string", "maxLength": 40 },
+        "fiscalHasToken": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "melhorEnvioEnvironment",
+        "melhorEnvioOriginCep",
+        "melhorEnvioHasToken",
+        "fiscalCnpj",
+        "fiscalIe",
+        "fiscalRazaoSocial",
+        "fiscalSeries",
+        "fiscalNextNumber",
+        "fiscalEnvironment",
+        "fiscalProvider",
+        "fiscalHasToken",
+        "updatedAt"
+      ]
+    },
+    "RewardWallet": {
+      "title": "RewardWallet",
+      "description": "Carteira de moedas e histórico de cupons da Roleta Premiada do cliente",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "coins": { "type": "number" },
+        "initialSpinClaimed": { "type": "boolean" },
+        "totalEarnedCoins": { "type": "number" },
+        "history": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "coins",
+        "initialSpinClaimed",
+        "totalEarnedCoins",
+        "history",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Produtos publicados no catálogo da loja"
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Perfis de clientes com dados pessoais e endereço (PII isolado por dono ou admin)"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Pedidos realizados pelos clientes e gerenciados pelo painel administrativo"
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Cupons promocionais ativos"
+    },
+    "/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/Invoice" },
+      "description": "Notas fiscais eletrônicas emitidas para os pedidos"
+    },
+    "/publicSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/PublicSettings" },
+      "description": "Estado público da estética da loja e parâmetros de frete"
+    },
+    "/integrations/{integrationId}": {
+      "schema": { "$ref": "#/entities/IntegrationConfig" },
+      "description": "Configuração administrativa de Melhor Envio e Emissor NF-e"
+    },
+    "/rewardWallets/{walletId}": {
+      "schema": { "$ref": "#/entities/RewardWallet" },
+      "description": "Carteira de moedas e histórico da Roleta Premiada por cliente"
+    }
+  }
+}
